@@ -30,7 +30,7 @@ spec:
     kind: Metal3Cluster
     name: {{ cluster_name }}
 ---
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: Metal3Cluster
 metadata:
   name: {{ cluster_name }}
@@ -39,7 +39,7 @@ spec:
   controlPlaneEndpoint:
     host: {{ controlplane_endpoint_v4 if libvirt_network_ipv4|bool else controlplane_endpoint_v6 }}
     port: 6443
-  noCloudProvider: true
+  cloudProviderEnabled: false
 ---
 apiVersion: controlplane.cluster.x-k8s.io/v1beta2
 kind: RKE2ControlPlane
@@ -58,7 +58,7 @@ spec:
   rolloutStrategy:
     type: "RollingUpdate"
     rollingUpdate:
-      maxSurge: 0
+      maxSurge: 1
   registrationMethod: "control-plane-endpoint"
   agentConfig:
     format: ignition
@@ -91,7 +91,7 @@ spec:
                 [Install]
                 WantedBy=multi-user.target
 ---
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: Metal3MachineTemplate
 metadata:
   name: {{ cluster_name }}-controlplane
@@ -107,10 +107,10 @@ spec:
       image:
         checksum: https://imagecache.local:8443/{{ downstream_cluster_image }}.sha256
         checksumType: sha256
-        format: raw
+        diskFormat: raw
         url: https://imagecache.local:8443/{{ downstream_cluster_image }}
 ---
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: Metal3DataTemplate
 metadata:
   name: {{ cluster_name }}-controlplane-template
