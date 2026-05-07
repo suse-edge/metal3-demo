@@ -1,4 +1,4 @@
-apiVersion: cluster.x-k8s.io/v1beta1
+apiVersion: cluster.x-k8s.io/v1beta2
 kind: MachineDeployment
 metadata:
   labels:
@@ -18,15 +18,16 @@ spec:
     spec:
       bootstrap:
         configRef:
-          apiVersion: bootstrap.cluster.x-k8s.io/v1beta1
+          apiVersion: bootstrap.cluster.x-k8s.io/v1beta2
           kind: RKE2ConfigTemplate
           name: {{ cluster_name }}-workers
       clusterName: {{ cluster_name }}
       infrastructureRef:
-        apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+        apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
         kind: Metal3MachineTemplate
         name: {{ cluster_name }}-workers
-      nodeDrainTimeout: 0s
+      deletion:
+        nodeDrainTimeoutSeconds: 0
       version: {{ cluster_rke2_version }}
 ---
 apiVersion: bootstrap.cluster.x-k8s.io/v1beta2
@@ -68,7 +69,7 @@ spec:
                     [Install]
                     WantedBy=multi-user.target
 ---
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: Metal3MachineTemplate
 metadata:
   name: {{ cluster_name }}-workers
@@ -87,7 +88,7 @@ spec:
         format: raw
         url: https://imagecache.local:8443/{{ downstream_cluster_image }}
 ---
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: Metal3DataTemplate
 metadata:
   name: {{ cluster_name }}-workers-template
