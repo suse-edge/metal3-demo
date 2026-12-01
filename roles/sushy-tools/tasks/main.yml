@@ -38,7 +38,9 @@
     image: quay.io/metal3-io/sushy-tools:latest
     volumes:
       - "{{ sushy_tools_dir }}:/etc/sushy/:Z"
-      - "/var/run/libvirt:/var/run/libvirt:Z"
+      # No :Z here, it would recursively relabel the host's /run/libvirt as container_file_t
+      # and break libvirtd/virtlogd under SELinux. The container is privileged so doesn't need it.
+      - "/var/run/libvirt:/var/run/libvirt"
     detach: true
     net: host
     privileged: true
