@@ -24,6 +24,7 @@ controlplane and worker host will be created)
 * Requires host with at least 32GB RAM & 200GB free disk space.
 * [openSUSE Leap 15.6](https://get.opensuse.org/leap/15.6/),
   [openSUSE Leap 16.0](https://get.opensuse.org/leap/16.0/),
+  [openSUSE Leap 16.1](https://get.opensuse.org/leap/16.1/),
   [openSUSE Tumbleweed](https://get.opensuse.org/tumbleweed/) or Ubuntu 22.04
 * Should be run on baremetal, nested virt may also work but is not tested/supported.
 
