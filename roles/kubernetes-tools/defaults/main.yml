@@ -1,7 +1,7 @@
 ---
-helm_version: v4.2.4
+helm_version: v4.3.2
 k9s_version: v0.51.0
-kustomize_version: v5.8.1
+kustomize_version: v5.8.3
 
 helm_download_archive: https://get.helm.sh/helm-{{ helm_version }}-linux-amd64.tar.gz
 k9s_download_archive: https://github.com/derailed/k9s/releases/download/{{ k9s_version }}/k9s_Linux_amd64.tar.gz
