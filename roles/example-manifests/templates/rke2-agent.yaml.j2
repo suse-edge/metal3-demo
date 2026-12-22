@@ -18,12 +18,12 @@ spec:
     spec:
       bootstrap:
         configRef:
-          apiVersion: bootstrap.cluster.x-k8s.io/v1beta2
+          apiGroup: bootstrap.cluster.x-k8s.io
           kind: RKE2ConfigTemplate
           name: {{ cluster_name }}-workers
       clusterName: {{ cluster_name }}
       infrastructureRef:
-        apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+        apiGroup: infrastructure.cluster.x-k8s.io
         kind: Metal3MachineTemplate
         name: {{ cluster_name }}-workers
       deletion:
@@ -94,7 +94,6 @@ metadata:
   name: {{ cluster_name }}-workers-template
   namespace: {{ cluster_namespace }}
 spec:
-  clusterName: {{ cluster_name }}
   metaData:
     objectNames:
       - key: name
